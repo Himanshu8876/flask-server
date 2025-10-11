@@ -1,0 +1,1183 @@
+{
+	"info": {
+		"_postman_id": "c7c79aa9-72cb-4202-91a7-5bc6f1e0a9ab",
+		"name": "Oprate_APIs",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "41719403",
+		"_collection_link": "https://oprate-tech.postman.co/workspace/Oprate-tech-Workspace~38882c8d-e054-4fba-8123-903b77770577/collection/34751694-c7c79aa9-72cb-4202-91a7-5bc6f1e0a9ab?action=share&source=collection_link&creator=41719403"
+	},
+	"item": [
+		{
+			"name": "Auth",
+			"item": [
+				{
+					"name": "login",
+					"request": {
+						"method": "GET",
+						"header": []
+					},
+					"response": []
+				},
+				{
+					"name": "verifypin",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"email\":\"opratetech@gmail.com\",\r\n    \"pin\":\"1234\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8000/api/auth/verify-pin",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8000",
+							"path": [
+								"api",
+								"auth",
+								"verify-pin"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "logout",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IkVrbGF2eWEgU2luZ2ggUGFyaWhhcl8yMzQ1MzQ1NjQ1NjdBV1NFRDEyMzREIiwiZW1haWwiOiJla2xhdnlhc2luZ2hwYXJpaGFyQGdtYWlsLmNvbSIsImlhdCI6MTczOTk4MzQ3OSwiZXhwIjoxNzQyNTc1NDc5fQ.1H-0oqEu2ZR_BsaDweqAXefmvKYL6pZAAWdNv6XuDHE",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8000/api/auth/logout",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8000",
+							"path": [
+								"api",
+								"auth",
+								"logout"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "register",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"fullname\":\"Arpita\",\r\n    \"email\":\"eklavysinghparihar7875@gmail.com\",\r\n    \"password\":\"123456\",\r\n    \"phone\":\"54356784\",\r\n    \"adhaar_number\":\"456756787899\",\r\n    \"pan_number\":\"AWSED1234H\",\r\n    \"referral_code\":\"OPR82427NK\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8000/api/auth/register",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8000",
+							"path": [
+								"api",
+								"auth",
+								"register"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Market",
+			"item": [
+				{
+					"name": "market-data",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJhcGkuZnllcnMuaW4iLCJpYXQiOjE3NDAwMjUyMTAsImV4cCI6MTc0MDA5NzgxMCwibmJmIjoxNzQwMDI1MjEwLCJhdWQiOlsieDowIiwieDoxIiwieDoyIiwiZDoxIiwiZDoyIiwieDoxIiwieDowIl0sInN1YiI6ImFjY2Vzc190b2tlbiIsImF0X2hhc2giOiJnQUFBQUFCbnRxMTY1ZmNuV2tKTUUtRG1RMktvYUdWdGZXaWRVRGdiTWt0OWQweEJUa1B6cDhtVmRwREZqdXhUeWVYUzZlSWFkc0JHZkFBdTlOM09IMkFCVGRTcDlYWHQ4c1hGeTJ2VUQtaTM2ejd6Qjk4OG40RT0iLCJkaXNwbGF5X25hbWUiOiJVREFZIFNIQVJNQSIsIm9tcyI6IksxIiwiaHNtX2tleSI6ImVmMjUzMjBiYjE5YjVkNWFlMmVlYzcyOGY1MjBhNWZmNDJiMzQxYmZmNTliYjRlZjA4ZTA0NGRiIiwiaXNEZHBpRW5hYmxlZCI6Ik4iLCJpc010ZkVuYWJsZWQiOiJOIiwiZnlfaWQiOiJZVTAyNzYxIiwiYXBwVHlwZSI6MTAwLCJwb2FfZmxhZyI6Ik4ifQ.XHGTvNtuNoLMbrUMYDbi4Ncng-BZnDMeQ2I7VEfXl44",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:8000/api/market/search-stocks?symbol=NSE:SBIN-EQ25227800CE",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8000",
+							"path": [
+								"api",
+								"market",
+								"search-stocks"
+							],
+							"query": [
+								{
+									"key": "symbol",
+									"value": "NSE:SBIN-EQ25227800CE"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "place-order",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IkVrbGF2eWEgU2luZ2ggUGFyaWhhcl8yMzQ1MzQ1NjQ1NjdBV1NFRDEyMzREIiwiZW1haWwiOiJla2xhdnlhc2luZ2hwYXJpaGFyQGdtYWlsLmNvbSIsImlhdCI6MTczOTg5NTM1MywiZXhwIjoxNzQyNDg3MzUzfQ.qZ4gzuUbC4BvngXjJGo9ETjSSbrglaty6Q42slUw5_g",
+								"type": "text"
+							},
+							{
+								"key": "",
+								"value": "",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"buy_price\": \"9.27\",\r\n  \"disclosedQty\": 0,\r\n  \"offlineOrder\": false,\r\n  \"operation\": \"buy\",\r\n  \"order_type\": \"MARKET\",\r\n  \"product_type\": \"INTRADAY\",\r\n  \"quantity\": 10,\r\n  \"stock_name\": \"TCS\",\r\n  \"stock_symbol\": \"NSE:TCS-EQ\",\r\n  \"stopLoss\": 0,\r\n  \"stopPrice\": 0,\r\n  \"takeProfit\": 0,\r\n  \"trade_type\": \"INTRADAY\",\r\n  \"user_email\": \"opratetech@gmail.com\",\r\n  \"validity\": \"DAY\"\r\n}\r\n\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8000/api/market/place-order",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8000",
+							"path": [
+								"api",
+								"market",
+								"place-order"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "positions",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IkVrbGF2eWEgU2luZ2ggUGFyaWhhcl8yMzQ1MzQ1NjQ1NjdBV1NFRDEyMzREIiwiZW1haWwiOiJla2xhdnlhc2luZ2hwYXJpaGFyQGdtYWlsLmNvbSIsImlhdCI6MTczOTg5NTM1MywiZXhwIjoxNzQyNDg3MzUzfQ.qZ4gzuUbC4BvngXjJGo9ETjSSbrglaty6Q42slUw5_g",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:8000/api/market/get-positions",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8000",
+							"path": [
+								"api",
+								"market",
+								"get-positions"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "getorders",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8000/api/market/getorders",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8000",
+							"path": [
+								"api",
+								"market",
+								"getorders"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "getHoldings",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8000/api/market/getHoldings",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8000",
+							"path": [
+								"api",
+								"market",
+								"getHoldings"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get-option-chain",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "RIPIEM60RZ-100:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJhcGkuZnllcnMuaW4iLCJpYXQiOjE3NDAxMjM3MjMsImV4cCI6MTc0MDE4NDIwMywibmJmIjoxNzQwMTIzNzIzLCJhdWQiOlsieDowIiwieDoxIiwieDoyIiwiZDoxIiwiZDoyIiwieDoxIiwieDowIl0sInN1YiI6ImFjY2Vzc190b2tlbiIsImF0X2hhc2giOiJnQUFBQUFCbnVDNUxkSE9sYjZhWjZRV01tWk8xVE9xcE9aZ2QtQU5HV2RnSXRmZkpqRzZHbnhnZ1oybU1rN2MwXzYyaHVXbzUzMlo2dkh3OUg3cHZnM0V5QkZHdmpWTDJNa3BmY0NOVkxBWTV2cWotcXRocWZ3WT0iLCJkaXNwbGF5X25hbWUiOiJVREFZIFNIQVJNQSIsIm9tcyI6IksxIiwiaHNtX2tleSI6ImVmMjUzMjBiYjE5YjVkNWFlMmVlYzcyOGY1MjBhNWZmNDJiMzQxYmZmNTliYjRlZjA4ZTA0NGRiIiwiaXNEZHBpRW5hYmxlZCI6Ik4iLCJpc010ZkVuYWJsZWQiOiJOIiwiZnlfaWQiOiJZVTAyNzYxIiwiYXBwVHlwZSI6MTAwLCJwb2FfZmxhZyI6Ik4ifQ.8FAeIfVd9BU4mIAYvFc60fFKZqSCacnP7ZLNu2XJMNc"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:8000/api/market/get-option-chain?symbol=NSE:NIFTY50-INDEX",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8000",
+							"path": [
+								"api",
+								"market",
+								"get-option-chain"
+							],
+							"query": [
+								{
+									"key": "symbol",
+									"value": "NSE:NIFTY50-INDEX"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get-option-chain Copy",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "RIPIEM60RZ-100:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJhcGkuZnllcnMuaW4iLCJpYXQiOjE3NDAxMjM3MjMsImV4cCI6MTc0MDE4NDIwMywibmJmIjoxNzQwMTIzNzIzLCJhdWQiOlsieDowIiwieDoxIiwieDoyIiwiZDoxIiwiZDoyIiwieDoxIiwieDowIl0sInN1YiI6ImFjY2Vzc190b2tlbiIsImF0X2hhc2giOiJnQUFBQUFCbnVDNUxkSE9sYjZhWjZRV01tWk8xVE9xcE9aZ2QtQU5HV2RnSXRmZkpqRzZHbnhnZ1oybU1rN2MwXzYyaHVXbzUzMlo2dkh3OUg3cHZnM0V5QkZHdmpWTDJNa3BmY0NOVkxBWTV2cWotcXRocWZ3WT0iLCJkaXNwbGF5X25hbWUiOiJVREFZIFNIQVJNQSIsIm9tcyI6IksxIiwiaHNtX2tleSI6ImVmMjUzMjBiYjE5YjVkNWFlMmVlYzcyOGY1MjBhNWZmNDJiMzQxYmZmNTliYjRlZjA4ZTA0NGRiIiwiaXNEZHBpRW5hYmxlZCI6Ik4iLCJpc010ZkVuYWJsZWQiOiJOIiwiZnlfaWQiOiJZVTAyNzYxIiwiYXBwVHlwZSI6MTAwLCJwb2FfZmxhZyI6Ik4ifQ.8FAeIfVd9BU4mIAYvFc60fFKZqSCacnP7ZLNu2XJMNc"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:8000/api/market/get-option-chain?symbol=NSE:NIFTY50-INDEX",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8000",
+							"path": [
+								"api",
+								"market",
+								"get-option-chain"
+							],
+							"query": [
+								{
+									"key": "symbol",
+									"value": "NSE:NIFTY50-INDEX"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "search-stocks_q",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8000/api/market/search-stocks?q=NSE:NIF",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8000",
+							"path": [
+								"api",
+								"market",
+								"search-stocks"
+							],
+							"query": [
+								{
+									"key": "q",
+									"value": "NSE:NIF"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "search-stocks_symbol",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8000/api/market/search-stocks?symbol=NSE:FINNIFTY-INDEX",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8000",
+							"path": [
+								"api",
+								"market",
+								"search-stocks"
+							],
+							"query": [
+								{
+									"key": "symbol",
+									"value": "NSE:FINNIFTY-INDEX"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "confirm square off",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IkVrbGF2eWEgU2luZ2ggUGFyaWhhcl8yMzQ1MzQ1NjQ1NjdBV1NFRDEyMzREIiwiZW1haWwiOiJla2xhdnlhc2luZ2hwYXJpaGFyQGdtYWlsLmNvbSIsImlhdCI6MTczOTg5NTM1MywiZXhwIjoxNzQyNDg3MzUzfQ.qZ4gzuUbC4BvngXjJGo9ETjSSbrglaty6Q42slUw5_g",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"position_keys\": [\"POS_NSE:TCS-EQ_1740067463421\", \"POS_NSE:MRF-EQ_1740067519824\"],\r\n    \"square_off_amount\":\"300\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8000/api/market/confirm/square-off",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8000",
+							"path": [
+								"api",
+								"market",
+								"confirm",
+								"square-off"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "newsApi",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8000/api/market/getLatestNews",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8000",
+							"path": [
+								"api",
+								"market",
+								"getLatestNews"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "manually-store-news",
+					"request": {
+						"method": "GET",
+						"header": []
+					},
+					"response": []
+				},
+				{
+					"name": "getLoserGainers",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8000/api/market/get-latest-losers-gainers",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8000",
+							"path": [
+								"api",
+								"market",
+								"get-latest-losers-gainers"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "maually-losser-gainer",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8000/api/market/storeLossGain",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8000",
+							"path": [
+								"api",
+								"market",
+								"storeLossGain"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "load-expiry-db",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8000/api/market/load-expiry",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8000",
+							"path": [
+								"api",
+								"market",
+								"load-expiry"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "http://localhost:8000/api/market/get-expiry?exchange_code=",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8000/api/market/get-expiry?exchange_code=",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8000",
+							"path": [
+								"api",
+								"market",
+								"get-expiry"
+							],
+							"query": [
+								{
+									"key": "exchange_code",
+									"value": ""
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Charts",
+			"item": [
+				{
+					"name": "stock-data",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8000/api/charts/stock-data?symbols=NSE:TATACHEM-EQ",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8000",
+							"path": [
+								"api",
+								"charts",
+								"stock-data"
+							],
+							"query": [
+								{
+									"key": "symbols",
+									"value": "NSE:TATACHEM-EQ"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "getHistoricCandleData",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8000/api/stock/getHistoricCandleData",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8000",
+							"path": [
+								"api",
+								"stock",
+								"getHistoricCandleData"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "getLiveChartData",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8000/api/stock/getLiveChartData",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8000",
+							"path": [
+								"api",
+								"stock",
+								"getLiveChartData"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "searchStockInCSV",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8000/api/stock/searchStockInCSV?companyName=TATA%20CONSULTANCY%20SERV%20LT\n",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8000",
+							"path": [
+								"api",
+								"stock",
+								"searchStockInCSV"
+							],
+							"query": [
+								{
+									"key": "companyName",
+									"value": "TATA%20CONSULTANCY%20SERV%20LT\n"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "getHistoricCandleDataBse",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8000/api/stock/getHistoricCandleDataBse",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8000",
+							"path": [
+								"api",
+								"stock",
+								"getHistoricCandleDataBse"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Wallet",
+			"item": [
+				{
+					"name": "get-balance",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiZW1haWwiOiJvcHJhdGV0ZWNoQGdtYWlsLmNvbSIsImlhdCI6MTczOTAxNTI4MiwiZXhwIjoxNzM5MTAxNjgyfQ.MXIkfSMNtClsqm15Anjwiy7KtGJ1FW87ewmf6PD_j4o",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:8000/api/wallet/get-balance",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8000",
+							"path": [
+								"api",
+								"wallet",
+								"get-balance"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get-transactions",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8000/api/wallet/get-transactions/eklavyasinghparihar@gmail.com",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8000",
+							"path": [
+								"api",
+								"wallet",
+								"get-transactions",
+								"eklavyasinghparihar@gmail.com"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get-holdings",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8000/api/wallet/get-holding-value",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8000",
+							"path": [
+								"api",
+								"wallet",
+								"get-holding-value"
+							],
+							"query": [
+								{
+									"key": "user_id",
+									"value": "OPR_Shivam_CPJKL1234L",
+									"disabled": true
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Profile",
+			"item": [
+				{
+					"name": "get-user",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"email\": \"opratetech@gmail.com\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8000/api/auth/get-user?email=opratetech@gmail.com",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8000",
+							"path": [
+								"api",
+								"auth",
+								"get-user"
+							],
+							"query": [
+								{
+									"key": "email",
+									"value": "opratetech@gmail.com"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Ghanshym",
+			"item": [
+				{
+					"name": "New Request",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"userId\": \"user4\",\r\n  \"watchlist\": [\"NSE:TATACHEM-EQ\", \"NSE:ASIANPAINT-EQ\", \"NSE:KOTAKBANK-EQ\"],\r\n  \"positions\": [\"NSE:HDFCBANK-EQ\", \"NSE:ADANIPOWER-EQ\"],\r\n  \"investment\": [\"NSE:WIPRO-EQ\", \"NSE:WIPL-BE\"]\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "https://f460-2405-201-300b-78b9-c47e-f2b2-e915-c9e7.ngrok-free.app/data",
+							"protocol": "https",
+							"host": [
+								"f460-2405-201-300b-78b9-c47e-f2b2-e915-c9e7",
+								"ngrok-free",
+								"app"
+							],
+							"path": [
+								"data"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "liveData",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "https://cf30-2401-4900-1c09-e39f-94f3-90ca-5d31-58e5.ngrok-free.app",
+							"protocol": "https",
+							"host": [
+								"cf30-2401-4900-1c09-e39f-94f3-90ca-5d31-58e5",
+								"ngrok-free",
+								"app"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "subscribe",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"userId\": \"user3\",\r\n    \"indices\": [\r\n        \"NSE:FINNIFTY-INDEX\",\r\n        \"NSE:NIFTYMIDCAP50-INDEX\",\r\n        \"NSE:SMALLCAP-EQ\",\r\n        \"NSE:NIFTYBANK-INDEX\",\r\n        \"NSE:NIFTY50-INDEX\",\r\n        \"BSE:SENSEX-INDEX\"\r\n    ],\r\n  \"watchlist\": [\r\n        \"NSE:TATACHEM-EQ\",\r\n        \"NSE:ASIANPAINT-EQ\",\r\n        \"NSE:KOTAKBANK-EQ\"\r\n    ],\r\n    \"positions\": [\r\n        \"NSE:HDFCBANK-EQ\",\r\n        \"NSE:ADANIPOWER-EQ\"\r\n    ],\r\n    \"investment\": [\r\n        \"NSE:WIPRO-EQ\",\r\n        \"NSE:WIPL-BE\"\r\n    ]\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "https://ea60-2405-201-300b-78b9-209b-33b8-6d43-5a5b.ngrok-free.app/data",
+							"protocol": "https",
+							"host": [
+								"ea60-2405-201-300b-78b9-209b-33b8-6d43-5a5b",
+								"ngrok-free",
+								"app"
+							],
+							"path": [
+								"data"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Subscribe User",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"userId\": \"user123\",\r\n    \"symbols\": [\r\n        \"NSE:FINNIFTY-INDEX\",\r\n        \"NSE:NIFTYMIDCAP50-INDEX\",\r\n        \"NSE:SMALLCAP-EQ\",\r\n        \"NSE:NIFTYBANK-INDEX\",\r\n        \"NSE:NIFTY50-INDEX\"\r\n    ]\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "https://cf30-2401-4900-1c09-e39f-94f3-90ca-5d31-58e5.ngrok-free.app/data/indices",
+							"protocol": "https",
+							"host": [
+								"cf30-2401-4900-1c09-e39f-94f3-90ca-5d31-58e5",
+								"ngrok-free",
+								"app"
+							],
+							"path": [
+								"data",
+								"indices"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Subscribe User Copy",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"userId\": \"OPR_Ghanshyam_ASDFG4545J\",\r\n  \"symbols\": [\"NSE:NIFTY50-INDEX\"]\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8000/data/investments",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8000",
+							"path": [
+								"data",
+								"investments"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "live",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8000/subscribe?userId=OPR_Ghanshyam_ASDFG4545J",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8000",
+							"path": [
+								"subscribe"
+							],
+							"query": [
+								{
+									"key": "userId",
+									"value": "OPR_Ghanshyam_ASDFG4545J"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Unsubscribe User",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"userId\": \"OPR_Ghanshyam_ASDFG4545J\",\r\n    \"category\": \"investments\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8000/unsubscribe-category",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8000",
+							"path": [
+								"unsubscribe-category"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Ghanshym2",
+			"item": [
+				{
+					"name": "subscribe",
+					"request": {
+						"method": "GET",
+						"header": []
+					},
+					"response": []
+				},
+				{
+					"name": "New Request",
+					"request": {
+						"method": "GET",
+						"header": []
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "admin",
+			"item": [
+				{
+					"name": "register-admin",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"email\":\"udays3730@gmail.com\",\r\n    \"phone\":\"9179941690\",\r\n    \"name\":\"Uday Sharma\",\r\n    \"designation\":\"Founder\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8000/admin/auth/register-admin",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8000",
+							"path": [
+								"admin",
+								"auth",
+								"register-admin"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "login-admin",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "eyhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MiwiZW1haWwiOiJvcHJhdGV0ZWNoQGdtYWlsLmNvbSIsImlhdCI6MTczOTAxMDk2NywiZXhwIjoxNzM5MDk3MzY3fQ.EUVUs-vIfMmi8-3upI-rFqswpB3SUhx8MqRP5-I0d",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"email\":\"udays3730@gmail.com\",\r\n    \"password\":\"c09bdcz3\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8000/admin/auth/login-admin",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8000",
+							"path": [
+								"admin",
+								"auth",
+								"login-admin"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get-all-users",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n \"email\":\"udays3730@gmail.com\",\r\n \"pin\":\"0596\",\r\n \"download\":false\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8000/admin/auth/get-all-users",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8000",
+							"path": [
+								"admin",
+								"auth",
+								"get-all-users"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get-user",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8000/admin/auth/get-user/OPR_SAGAR_BHIOC5575K",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8000",
+							"path": [
+								"admin",
+								"auth",
+								"get-user",
+								"OPR_SAGAR_BHIOC5575K"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "stop-user-activity",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"email\":\"eklavyasinghparihar7875@gmail.com\",\r\n    \"password\":\"m8zeye2t\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8000/admin/auth/stop-useractivity/Eklavya Singh Parihar_234534564567AWSED1234D",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8000",
+							"path": [
+								"admin",
+								"auth",
+								"stop-useractivity",
+								"Eklavya Singh Parihar_234534564567AWSED1234D"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	]
+}
